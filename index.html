@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Muhammad Sanny Ali</title>
+    <link href="src/output.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom CSS untuk preloader */
+        .loader {
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid #0ea5e9;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Animasi masuk */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .fade-in-down {
+            animation: fadeInDown 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .fade-in-left {
+            animation: fadeInLeft 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .fade-in-right {
+            animation: fadeInRight 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+
+        .delay-400 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-500 {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Glass effect untuk header */
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dark .glass-effect {
+            background: rgba(15, 23, 42, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Hover efek untuk kartu */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark .card-hover:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Gradient teks */
+        .gradient-text {
+            background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Modern blob */
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.15) 0%, rgba(59, 130, 246, 0.1) 100%);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 20s ease-in-out infinite;
+            filter: blur(20px);
+            z-index: -1;
+        }
+
+        @keyframes morph {
+
+            0%,
+            100% {
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            }
+
+            50% {
+                border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+            }
+        }
+
+        /* Mobile menu styling */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-out;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #0ea5e9, #3b82f6);
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        /* Dark mode styles - UTAMAKAN TERANG, UBAH SEMUA DI DARK */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        .dark {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border-color: #334155;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .bg-custom-light {
+            background-color: var(--bg-secondary);
+        }
+
+        .dark .bg-custom-light {
+            background-color: var(--bg-secondary);
+        }
+
+        .text-custom-primary {
+            color: var(--text-primary);
+        }
+
+        .text-custom-secondary {
+            color: var(--text-secondary);
+        }
+
+        .border-custom {
+            border-color: var(--border-color);
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden">
+    <!-- Progress Bar -->
+    <div class="progress-bar"></div>
+
+    <!-- PRELOADER -->
+    <div id="preloader"
+        class="fixed inset-0 bg-white dark:bg-slate-900 flex flex-col items-center justify-center z-50 transition-opacity duration-500">
+        <div class="loader mb-6"></div>
+        <p class="text-slate-600 dark:text-slate-400 font-medium">Memuat portfolio...</p>
+    </div>
+    <!-- END PRELOADER -->
+
+    <!-- HEADER / NAVBAR -->
+    <header id="header"
+        class="fixed top-0 left-0 w-full flex items-center z-40 py-4 transition-all duration-300 glass-effect">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <a href="#home" class="font-bold text-xl text-sky-500 flex items-center gap-2">
+                        <span
+                            class="bg-sky-500 text-white w-8 h-8 rounded-full flex items-center justify-center">M</span>
+                        <span class="hidden sm:inline">Muhammad Sanny Ali</span>
+                        <span class="sm:hidden">Portfolio</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#home"
+                        class="text-base font-medium text-slate-700 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors py-2 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-sky-500 after:transition-all hover:after:w-full">
+                        Beranda
+                    </a>
+                    <a href="#about"
+                        class="text-base font-medium text-slate-700 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors py-2 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-sky-500 after:transition-all hover:after:w-full">
+                        Tentang
+                    </a>
+                    <a href="#gallery"
+                        class="text-base font-medium text-slate-700 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors py-2 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-sky-500 after:transition-all hover:after:w-full">
+                        Gallery
+                    </a>
+                    <a href="#hobbies"
+                        class="text-base font-medium text-slate-700 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors py-2 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-sky-500 after:transition-all hover:after:w-full">
+                        Hobi
+                    </a>
+                    <a href="#contact"
+                        class="text-base font-medium text-slate-700 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors py-2 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-sky-500 after:transition-all hover:after:w-full">
+                        Kontak
+                    </a>
+
+                    <!-- Dark Mode Toggle -->
+                    <button id="dark-toggle"
+                        class="w-10 h-10 rounded-full flex justify-center items-center bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all hover:scale-105">
+                        <i id="icon-sun" class="fas fa-sun text-yellow-500 hidden dark:block"></i>
+                        <i id="icon-moon" class="fas fa-moon text-slate-700 dark:hidden"></i>
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="hamburger"
+                    class="lg:hidden w-10 h-10 flex flex-col justify-center items-center space-y-1.5">
+                    <span class="block w-6 h-0.5 bg-slate-700 dark:bg-slate-300 transition-all duration-300"></span>
+                    <span class="block w-6 h-0.5 bg-slate-700 dark:bg-slate-300 transition-all duration-300"></span>
+                    <span class="block w-6 h-0.5 bg-slate-700 dark:bg-slate-300 transition-all duration-300"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="mobile-menu fixed inset-y-0 right-0 w-64 bg-white dark:bg-slate-900 shadow-2xl lg:hidden z-40 pt-20 px-6">
+            <nav class="flex flex-col space-y-6">
+                <a href="#home"
+                    class="text-lg font-medium text-slate-700 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors py-3 border-b border-slate-100 dark:border-slate-800">
+                    <i class="fas fa-home mr-3 w-6 text-center"></i> Beranda
+                </a>
+                <a href="#about"
+                    class="text-lg font-medium text-slate-700 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors py-3 border-b border-slate-100 dark:border-slate-800">
+                    <i class="fas fa-user mr-3 w-6 text-center"></i> Tentang
+                </a>
+                <a href="#gallery"
+                    class="text-lg font-medium text-slate-700 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors py-3 border-b border-slate-100 dark:border-slate-800">
+                    <i class="fas fa-images mr-3 w-6 text-center"></i> Gallery
+                </a>
+                <a href="#hobbies"
+                    class="text-lg font-medium text-slate-700 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors py-3 border-b border-slate-100 dark:border-slate-800">
+                    <i class="fas fa-dumbbell mr-3 w-6 text-center"></i> Hobi
+                </a>
+                <a href="#contact"
+                    class="text-lg font-medium text-slate-700 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors py-3 border-b border-slate-100 dark:border-slate-800">
+                    <i class="fas fa-envelope mr-3 w-6 text-center"></i> Kontak
+                </a>
+
+                <div class="pt-6 border-t border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-600 dark:text-slate-400">Mode Gelap</span>
+                        <button id="mobile-dark-toggle"
+                            class="relative w-14 h-7 rounded-full bg-slate-200 dark:bg-slate-700 transition-all">
+                            <span
+                                class="absolute left-1 top-1 w-5 h-5 rounded-full bg-white dark:bg-slate-300 transition-transform duration-300"></span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- END HEADER -->
+
+    <!-- HERO SECTION -->
+    <section id="home" class="pt-32 lg:pt-40 pb-20 overflow-hidden relative bg-custom-light">
+        <div class="blob top-1/4 -right-20"></div>
+        <div class="blob bottom-1/4 -left-20"></div>
+
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
+                <!-- Left Content -->
+                <div class="w-full lg:w-1/2 px-4 fade-in-left">
+                    <div class="mb-4">
+                        <span
+                            class="inline-flex items-center px-4 py-2 rounded-full bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400 text-sm font-medium mb-4">
+                            <i class="fas fa-graduation-cap mr-2"></i> Mahasiswa Sistem Informasi
+                        </span>
+                    </div>
+
+                    <h1
+                        class="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white mb-6 leading-tight">
+                        Halo, Saya
+                        <span class="gradient-text">Muhammad Sanny Ali</span>
+                    </h1>
+
+                    <div class="mb-6">
+                        <h2 class="text-xl md:text-2xl text-slate-600 dark:text-slate-400 mb-2">
+                            Mahasiswa Semester 1
+                            <span id="typingText" class="text-sky-500 dark:text-sky-400 font-semibold"></span>
+                            <span class="border-r-2 border-sky-500 dark:border-sky-400 animate-pulse ml-1"></span>
+                        </h2>
+                    </div>
+
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-8 leading-relaxed max-w-2xl">
+                        Mahasiswa Sistem Informasi semester 1 yang bersemangat belajar teknologi, programming, dan
+                        pengembangan web.
+                        Aktif di organisasi kampus dan selalu mencari peluang untuk berkembang.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact"
+                            class="px-8 py-4 bg-sky-500 hover:bg-sky-600 text-white font-semibold rounded-full hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                            <i class="fas fa-paper-plane mr-2"></i> Hubungi Saya
+                        </a>
+                        <a href="#gallery"
+                            class="px-8 py-4 border-2 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold rounded-full hover:border-sky-500 dark:hover:border-sky-400 hover:text-sky-600 dark:hover:text-sky-400 transition-all duration-300">
+                            <i class="fas fa-images mr-2"></i> Lihat Gallery
+                        </a>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="mt-12 grid grid-cols-3 gap-4">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-sky-600 dark:text-sky-400">Semester 1</div>
+                            <div class="text-sm text-slate-500 dark:text-slate-400">Mahasiswa Aktif</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-sky-600 dark:text-sky-400">4.0</div>
+                            <div class="text-sm text-slate-500 dark:text-slate-400">IPK Target</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-sky-600 dark:text-sky-400">18</div>
+                            <div class="text-sm text-slate-500 dark:text-slate-400">Usia</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content (Profile Image) -->
+                <div class="w-full lg:w-1/2 px-4 flex justify-center fade-in-right">
+                    <div class="relative max-w-md">
+                        <div class="relative z-10">
+                            <!-- ======================================= -->
+                            <!-- GANTI GAMBAR PROFILE ANDA DISINI -->
+                            <!-- ======================================= -->
+                            <!-- PILIH SALAH SATU FORMAT: -->
+
+                            <!-- FORMAT 1: images/profile/ -->
+                            <!-- <img src="images/profile/foto-saya.jpg" 
+                                 alt="Muhammad Sanny Ali"
+                                 class="rounded-2xl shadow-2xl w-full max-w-sm mx-auto border-8 border-white dark:border-slate-800"> -->
+
+                            <!-- FORMAT 2: img/ -->
+                            <!-- <img src="img/profile-picture.jpg" 
+                                 alt="Muhammad Sanny Ali"
+                                 class="rounded-2xl shadow-2xl w-full max-w-sm mx-auto border-8 border-white dark:border-slate-800"> -->
+
+                            <!-- FORMAT 3: foto/ -->
+                            <!-- <img src="foto/profil-sanny.jpg" 
+                                 alt="Muhammad Sanny Ali"
+                                 class="rounded-2xl shadow-2xl w-full max-w-sm mx-auto border-8 border-white dark:border-slate-800"> -->
+
+                            <!-- FORMAT 4: assets/images/ -->
+                            <!-- <img src="assets/images/photo.jpg" 
+                                 alt="Muhammad Sanny Ali"
+                                 class="rounded-2xl shadow-2xl w-full max-w-sm mx-auto border-8 border-white dark:border-slate-800"> -->
+
+                            <!-- FORMAT 5: Langsung di root -->
+                            <!-- <img src="sanny-ali.jpg" 
+                                 alt="Muhammad Sanny Ali"
+                                 class="rounded-2xl shadow-2xl w-full max-w-sm mx-auto border-8 border-white dark:border-slate-800"> -->
+
+                            <!-- TEMPLATE DEFAULT (Placeholder) -->
+                            <img src="img/foto.jpeg"
+                                alt="Muhammad Sanny Ali"
+                                class="rounded-2xl shadow-2xl w-full max-w-sm mx-auto border-8 border-white dark:border-slate-800">
+                        </div>
+
+                        <!-- Floating elements -->
+                        <div
+                            class="absolute -top-4 -left-4 w-20 h-20 bg-sky-500 rounded-2xl -rotate-12 opacity-20 animate-bounce">
+                        </div>
+                        <div
+                            class="absolute -bottom-4 -right-4 w-24 h-24 bg-blue-500 rounded-3xl rotate-12 opacity-20 animate-bounce delay-100">
+                        </div>
+
+                        <!-- Activity badges -->
+                        <div
+                            class="absolute -bottom-6 left-8 bg-white dark:bg-slate-800 shadow-xl rounded-full px-4 py-2 flex items-center space-x-2">
+                            <i class="fas fa-dumbbell text-sky-500 text-xl"></i>
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Gym</span>
+                        </div>
+                        <div
+                            class="absolute top-1/3 -right-6 bg-white dark:bg-slate-800 shadow-xl rounded-full px-4 py-2 flex items-center space-x-2">
+                            <i class="fas fa-laptop-code text-yellow-500 text-xl"></i>
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Programming</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END HERO SECTION -->
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 bg-slate-50 dark:bg-slate-900/50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in-up">
+                <span
+                    class="inline-block px-4 py-2 rounded-full bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400 text-sm font-medium mb-4">
+                    Tentang Saya
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-6">
+                    Mahasiswa Sistem Informasi Semester 1
+                </h2>
+                <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                    Belajar teknologi informasi dengan semangat untuk menjadi profesional di bidang teknologi.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center fade-in-up delay-200">
+                <!-- Left Content -->
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">
+                        Pendidikan & Minat
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                        Saat ini saya sedang menempuh pendidikan di Fakultas Ilmu Komputer, Program Studi Sistem
+                        Informasi semester 1.
+                        Saya memiliki ketertarikan khusus dalam pengembangan web, database, dan teknologi informasi.
+                    </p>
+
+                    <!-- Skills -->
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-700 dark:text-slate-300 font-medium">HTML & CSS</span>
+                                <span class="text-sky-600 dark:text-sky-400 font-medium">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2">
+                                <div class="bg-sky-500 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-700 dark:text-slate-300 font-medium">JavaScript</span>
+                                <span class="text-sky-600 dark:text-sky-400 font-medium">70%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2">
+                                <div class="bg-sky-500 h-2 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-700 dark:text-slate-300 font-medium">Database</span>
+                                <span class="text-sky-600 dark:text-sky-400 font-medium">65%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2">
+                                <div class="bg-sky-500 h-2 rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-xl card-hover fade-in-up delay-300">
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">
+                        Informasi Pribadi
+                    </h3>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-sky-500 w-6 mr-3"></i>
+                            <span class="text-slate-700 dark:text-slate-300">0812-2078-8751</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-calendar-alt text-sky-500 w-6 mr-3"></i>
+                            <span class="text-slate-700 dark:text-slate-300">22 Oktober 2007</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-user-graduate text-sky-500 w-6 mr-3"></i>
+                            <span class="text-slate-700 dark:text-slate-300">Mahasiswa Sistem Informasi</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-sky-500 w-6 mr-3"></i>
+                            <span class="text-slate-700 dark:text-slate-300">Subang, Jawa Barat</span>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <h4 class="font-semibold text-slate-900 dark:text-white mb-4">Media Sosial</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://youtube.com/@xanlui" target="_blank"
+                            class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-red-600 hover:text-white transition-all duration-300">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@mhmmdsnnyali" target="_blank"
+                            class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-black hover:text-white transition-all duration-300">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank"
+                            class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-pink-600 hover:text-white transition-all duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank"
+                            class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-blue-500 hover:text-white transition-all duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END ABOUT SECTION -->
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="py-20 bg-custom-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in-up">
+                <span
+                    class="inline-block px-4 py-2 rounded-full bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400 text-sm font-medium mb-4">
+                    Gallery
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-6">
+                    Koleksi Foto & Kegiatan
+                </h2>
+                <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                    Dokumentasi kegiatan kuliah, organisasi, dan kehidupan sehari-hari sebagai mahasiswa.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery Item 1 - KAMPUS -->
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg card-hover fade-in-up delay-100">
+                    <div class="relative overflow-hidden h-64">
+                        <!-- ======================================= -->
+                        <!-- GAMBAR KAMPUS - PILIH SALAH SATU -->
+                        <!-- ======================================= -->
+
+                        <!-- FORMAT A: images/gallery/ -->
+                        <!-- <img src="images/gallery/kampus.jpg" 
+                             alt="Kampus"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"> -->
+
+                        <!-- FORMAT B: img/gallery/ -->
+                        <!-- <img src="img/gallery/kampus.jpg" 
+                             alt="Kampus"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"> -->
+
+                        <!-- FORMAT C: gallery/ -->
+                        <!-- <img src="gallery/kampus-unsub.jpg" 
+                             alt="Kampus"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"> -->
+
+                        <!-- TEMPLATE DEFAULT (Placeholder) -->
+                        <img src="img/galeri/kampus.jpeg"
+                            alt="Kampus"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+
+                        <div
+                            class="absolute inset-0 bg-black/20 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-medium">Kampus</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Lingkungan Kampus</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Area kampus dan fasilitas belajar</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 - BELAJAR -->
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg card-hover fade-in-up delay-200">
+                    <div class="relative overflow-hidden h-64">
+                        <!-- ======================================= -->
+                        <!-- GAMBAR BELAJAR - PILIH SALAH SATU -->
+                        <!-- ======================================= -->
+
+                        <!-- FORMAT A: images/gallery/ -->
+                        <!-- <img src="images/gallery/belajar.jpg" 
+                             alt="Studi"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"> -->
+
+                        <!-- FORMAT B: img/gallery/ -->
+                        <!-- <img src="img/gallery/study-session.jpg" 
+                             alt="Studi"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"> -->
+
+                        <!-- TEMPLATE DEFAULT (Placeholder) -->
+                        <img src="img/galeri/kelas.jpeg"
+                            alt="Studi"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-black/20 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-medium">Belajar</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Sesi Belajar</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Mempelajari pemrograman dan teknologi</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 - GYM -->
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg card-hover fade-in-up delay-300">
+                    <div class="relative overflow-hidden h-64">
+                        <!-- ======================================= -->
+                        <!-- GAMBAR GYM - PILIH SALAH SATU -->
+                        <!-- ======================================= -->
+
+                        <!-- FORMAT A: images/gallery/ -->
+                        <!-- <img src="images/gallery/gym.jpg" 
+                             alt="Olahraga"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"> -->
+
+                        <!-- FORMAT B: img/gallery/ -->
+                        <!-- <img src="img/gallery/workout.jpg" 
+                             alt="Olahraga"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"> -->
+
+                        <!-- TEMPLATE DEFAULT (Placeholder) -->
+                        <img src="img/galeri/gym.jpeg"
+                            alt="Olahraga"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-black/20 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-medium">Gym</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Aktivitas Gym</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Rutinitas olahraga dan fitness</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 - ORGANISASI -->
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg card-hover fade-in-up delay-100">
+                    <div class="relative overflow-hidden h-64">
+                        <!-- ======================================= -->
+                        <!-- GAMBAR ORGANISASI - PILIH SALAH SATU -->
+                        <!-- ======================================= -->
+
+                        <!-- FORMAT A: images/gallery/ -->
+                        <!-- <img src="images/gallery/organisasi.jpg" 
+                             alt="Organisasi"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"> -->
+
+                        <!-- FORMAT B: img/gallery/ -->
+                        <!-- <img src="img/gallery/organization.jpg" 
+                             alt="Organisasi"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"> -->
+
+                        <!-- TEMPLATE DEFAULT (Placeholder) -->
+                        <img src="img/galeri/ulin.jpeg"
+                            alt="Organisasi"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-black/20 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-medium">Organisasi</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Kegiatan Organisasi</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Aktivitas di organisasi kampus</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 - PROYEK -->
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg card-hover fade-in-up delay-200">
+                    <div class="relative overflow-hidden h-64">
+                        <!-- ======================================= -->
+                        <!-- GAMBAR PROYEK - PILIH SALAH SATU -->
+                        <!-- ======================================= -->
+
+                        <!-- FORMAT A: images/gallery/ -->
+                        <!-- <img src="images/gallery/proyek.jpg" 
+                             alt="Proyek"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"> -->
+
+                        <!-- FORMAT B: img/gallery/ -->
+                        <!-- <img src="img/gallery/project.jpg" 
+                             alt="Proyek"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"> -->
+
+                        <!-- TEMPLATE DEFAULT (Placeholder) -->
+                        <img src="img/galeri/hutan.jpeg"
+                            alt="Proyek"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-black/20 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-medium">Proyek</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Alam Liar</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Alam Liar Tidak Menakutkan</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 - TEMAN -->
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg card-hover fade-in-up delay-300">
+                    <div class="relative overflow-hidden h-64">
+                        <!-- ======================================= -->
+                        <!-- GAMBAR TEMAN - PILIH SALAH SATU -->
+                        <!-- ======================================= -->
+
+                        <!-- FORMAT A: images/gallery/ -->
+                        <!-- <img src="images/gallery/teman.jpg" 
+                             alt="Teman"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"> -->
+
+                        <!-- FORMAT B: img/gallery/ -->
+                        <!-- <img src="img/gallery/friends.jpg" 
+                             alt="Teman"
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"> -->
+
+                        <!-- TEMPLATE DEFAULT (Placeholder) -->
+                        <img src="img/galeri/kawan.jpeg"
+                            alt="Teman"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-black/20 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-medium">Teman</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Bersama Teman</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Momen bersama teman-teman kuliah</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center fade-in-up delay-400">
+                <p class="text-slate-600 dark:text-slate-400 mb-4">
+                </p>
+                <div class="bg-slate-100 dark:bg-slate-800 rounded-lg p-4 inline-block">
+                    <code class="text-sm text-slate-700 dark:text-slate-300">
+                        &lt;img src="folder/gambar-anda.jpg" alt="Deskripsi"&gt;
+                    </code>
+                </div>
+                <div class="mt-4 text-sm text-slate-500 dark:text-slate-400">
+                    <p><strong>Contoh struktur folder:</strong></p>
+                    <p>• images/profile/foto-saya.jpg</p>
+                    <p>• images/gallery/kampus.jpg, belajar.jpg, gym.jpg, organisasi.jpg, proyek.jpg, teman.jpg</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END GALLERY SECTION -->
+
+    <!-- HOBBIES SECTION -->
+    <section id="hobbies" class="py-20 bg-slate-50 dark:bg-slate-900/50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in-up">
+                <span
+                    class="inline-block px-4 py-2 rounded-full bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400 text-sm font-medium mb-4">
+                    Hobi & Minat
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-6">
+                    Aktivitas & Kegemaran
+                </h2>
+                <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                    Berbagai kegiatan yang saya nikmati di luar waktu kuliah untuk menjaga keseimbangan hidup.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Hobby 1 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 text-center card-hover fade-in-up delay-100">
+                    <div
+                        class="w-16 h-16 bg-sky-100 dark:bg-sky-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-dumbbell text-2xl text-sky-600 dark:text-sky-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Gym & Fitness</h3>
+                    <p class="text-slate-600 dark:text-slate-400">
+                        Rutin berolahraga 4-5 kali seminggu untuk menjaga kesehatan dan kebugaran tubuh.
+                    </p>
+                </div>
+
+                <!-- Hobby 2 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 text-center card-hover fade-in-up delay-200">
+                    <div
+                        class="w-16 h-16 bg-sky-100 dark:bg-sky-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-laptop-code text-2xl text-sky-600 dark:text-sky-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Programming</h3>
+                    <p class="text-slate-600 dark:text-slate-400">
+                        Belajar bahasa pemrograman dan mengembangkan proyek-proyek kecil untuk meningkatkan skill.
+                    </p>
+                </div>
+
+                <!-- Hobby 3 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 text-center card-hover fade-in-up delay-300">
+                    <div
+                        class="w-16 h-16 bg-sky-100 dark:bg-sky-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-futbol text-2xl text-sky-600 dark:text-sky-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Futsal</h3>
+                    <p class="text-slate-600 dark:text-slate-400">
+                        Bermain futsal bersama teman-teman setiap akhir pekan sebagai refreshing.
+                    </p>
+                </div>
+
+                <!-- Hobby 4 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 text-center card-hover fade-in-up delay-400">
+                    <div
+                        class="w-16 h-16 bg-sky-100 dark:bg-sky-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-book-reader text-2xl text-sky-600 dark:text-sky-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Membaca</h3>
+                    <p class="text-slate-600 dark:text-slate-400">
+                        Membaca buku teknologi, pengembangan diri, dan novel untuk menambah wawasan.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Hobby Details -->
+            <div class="mt-16 bg-white dark:bg-slate-800 rounded-2xl p-8 fade-in-up delay-500">
+                <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">Jadwal Rutinitas</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                    <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl">
+                        <div class="text-lg font-semibold text-sky-600 dark:text-sky-400 mb-2">Senin - Jumat</div>
+                        <p class="text-slate-600 dark:text-slate-400">Kuliah & Studi</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl">
+                        <div class="text-lg font-semibold text-sky-600 dark:text-sky-400 mb-2">16.00 - 18.00</div>
+                        <p class="text-slate-600 dark:text-slate-400">Sesi Gym</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl">
+                        <div class="text-lg font-semibold text-sky-600 dark:text-sky-400 mb-2">19.00 - 21.00</div>
+                        <p class="text-slate-600 dark:text-slate-400">Belajar Programming</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl">
+                        <div class="text-lg font-semibold text-sky-600 dark:text-sky-400 mb-2">Sabtu</div>
+                        <p class="text-slate-600 dark:text-slate-400">Futsal & Organisasi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END HOBBIES SECTION -->
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 bg-custom-light">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16 fade-in-up">
+                    <span
+                        class="inline-block px-4 py-2 rounded-full bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400 text-sm font-medium mb-4">
+                        Kontak
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-6">
+                        Mari Berkomunikasi
+                    </h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-400">
+                        Ingin berdiskusi tentang teknologi, berbagi pengalaman, atau sekadar berteman?
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Contact Info -->
+                    <div class="fade-in-left">
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-8">
+                            Informasi Kontak
+                        </h3>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-sky-100 dark:bg-sky-900/30 flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-sky-600 dark:text-sky-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 dark:text-white mb-1">Email</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">sannyalim@student.unsub.ac.id</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-sky-100 dark:bg-sky-900/30 flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-sky-600 dark:text-sky-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 dark:text-white mb-1">Telepon/WhatsApp</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">0812 2078 8751</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-sky-100 dark:bg-sky-900/30 flex items-center justify-center mr-4">
+                                    <i class="fas fa-calendar-alt text-sky-600 dark:text-sky-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 dark:text-white mb-1">Tanggal Lahir</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">22 Oktober 2007</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-sky-100 dark:bg-sky-900/30 flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-sky-600 dark:text-sky-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 dark:text-white mb-1">Kampus</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Fakultas Ilmu Komputer - Universitas
+                                        Subang</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-10">
+                            <h4 class="font-semibold text-slate-900 dark:text-white mb-4">Media Sosial</h4>
+                            <div class="flex space-x-3">
+                                <a href="https://youtube.com/@xanlui" target="_blank"
+                                    class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-red-600 hover:text-white transition-colors">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                                <a href="https://www.tiktok.com/@mhmmdsnnyali" target="_blank"
+                                    class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-black hover:text-white transition-colors">
+                                    <i class="fab fa-tiktok"></i>
+                                </a>
+                                <a href="https://instagram.com/sannyali" target="_blank"
+                                    class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-pink-600 hover:text-white transition-colors">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="https://wa.me/6281220788751" target="_blank"
+                                    class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-green-500 hover:text-white transition-colors">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-xl fade-in-right">
+                        <form id="contactForm">
+                            <div class="mb-6">
+                                <label for="name"
+                                    class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Nama
+                                    Lengkap</label>
+                                <input type="text" id="name" required
+                                    class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all"
+                                    placeholder="Masukkan nama Anda">
+                            </div>
+
+                            <div class="mb-6">
+                                <label for="email"
+                                    class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Email</label>
+                                <input type="email" id="email" required
+                                    class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all"
+                                    placeholder="Masukkan email Anda">
+                            </div>
+
+                            <div class="mb-6">
+                                <label for="subject"
+                                    class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Subjek</label>
+                                <input type="text" id="subject" required
+                                    class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all"
+                                    placeholder="Subjek pesan">
+                            </div>
+
+                            <div class="mb-8">
+                                <label for="message"
+                                    class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Pesan</label>
+                                <textarea id="message" rows="5" required
+                                    class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all resize-none"
+                                    placeholder="Tulis pesan Anda di sini..."></textarea>
+                            </div>
+
+                            <button type="submit" id="submitBtn"
+                                class="w-full px-8 py-4 bg-sky-500 hover:bg-sky-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300">
+                                Kirim Pesan <i class="fas fa-paper-plane ml-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END CONTACT SECTION -->
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 dark:bg-slate-950 pt-16 pb-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div>
+                    <a href="#" class="font-bold text-2xl text-white mb-6 inline-block">Muhammad Sanny Ali</a>
+                    <p class="text-slate-400 mb-6">
+                        Mahasiswa Sistem Informasi semester 1 yang bersemangat belajar teknologi dan pengembangan diri.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="https://youtube.com/@xanlui" target="_blank"
+                            class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-red-600 hover:text-white transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@mhmmdsnnyali" target="_blank"
+                            class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-black hover:text-white transition-colors">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://wa.me/6281220788751" target="_blank"
+                            class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-green-500 hover:text-white transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-semibold text-lg mb-6">Navigasi</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-slate-400 hover:text-white transition-colors">Beranda</a></li>
+                        <li><a href="#about" class="text-slate-400 hover:text-white transition-colors">Tentang</a></li>
+                        <li><a href="#gallery" class="text-slate-400 hover:text-white transition-colors">Gallery</a>
+                        </li>
+                        <li><a href="#hobbies" class="text-slate-400 hover:text-white transition-colors">Hobi</a></li>
+                        <li><a href="#contact" class="text-slate-400 hover:text-white transition-colors">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-semibold text-lg mb-6">Kontak</h3>
+                    <ul class="space-y-3">
+                        <li class="text-slate-400">sannyalim@student.unsub.ac.id</li>
+                        <li class="text-slate-400">0812 2078 8751</li>
+                        <li class="text-slate-400">Tanggal Lahir: 22 Oktober 2007</li>
+                        <li class="text-slate-400">Fakultas Ilmu Komputer</li>
+                        <li class="text-slate-400">Universitas Subang</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 text-center">
+                <p class="text-slate-500 text-sm">
+                    © 2024 Muhammad Sanny Ali. Portfolio Mahasiswa Sistem Informasi.
+                </p>
+                <p class="text-slate-500 text-sm mt-2">
+                    Dibuat dengan Tailwind CSS & <i class="fas fa-heart text-red-500 mx-1"></i>
+                </p>
+            </div>
+        </div>
+    </footer>
+    <!-- END FOOTER -->
+
+    <!-- BACK TO TOP BUTTON -->
+    <button id="backToTop"
+        class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-sky-500 text-white shadow-lg flex items-center justify-center text-lg hover:bg-sky-600 transition-all duration-300 opacity-0 translate-y-4 z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="src/script.js"></script>
+    <script>
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.querySelector('.progress-bar').style.width = scrolled + '%';
+        });
+
+        // Animasi saat scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Terapkan animasi pada elemen
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.fade-in-up, .fade-in-down, .fade-in-left, .fade-in-right').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+
+</html>
